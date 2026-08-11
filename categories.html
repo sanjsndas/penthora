@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories · Penthora Willowmere Alcove</title>
+  <!-- premium typography: inter & eb garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: #fcf8f0;  /* warm limestone */
+      color: #1e2b2a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    .brand-identity {
+      --primary: #2d5e4b;
+      --secondary: #b9a28c;
+      --accent: #d9b382;
+      --light: #eae2d7;
+      --dark: #1e2b2a;
+      --gold: #b68b5c;
+    }
+
+    /* ----- navigation (floating) ----- */
+    .nav-floating {
+      background: rgba(252, 248, 240, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.75rem 2.5rem;
+      border-bottom: 1px solid rgba(45, 94, 75, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1e2b2a;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      border-right: 2px solid #b9a28c;
+      padding-right: 1.2rem;
+    }
+    .logo span { color: #2d5e4b; font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1e2b2a;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.25s;
+    }
+    .nav-links a:hover { border-bottom-color: #2d5e4b; color: #2d5e4b; }
+    .nav-links a.active { border-bottom-color: #2d5e4b; }
+
+    /* ----- main container ----- */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem 4rem;
+    }
+
+    /* ----- CATEGORIES PAGE : refined, botanical, editorial ----- */
+    .categories-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    .categories-hero {
+      background: #f2ede4;
+      padding: 3.5rem 4rem 3rem;
+      border-radius: 120px 40px 120px 40px;
+      box-shadow: 0 20px 40px -18px rgba(30, 43, 42, 0.08);
+    }
+    .categories-hero h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 4rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #1e2b2a;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .categories-hero h1 i { color: #2d5e4b; font-style: italic; }
+    .categories-hero p {
+      font-size: 1.2rem;
+      color: #2f3f3d;
+      font-weight: 300;
+      max-width: 70%;
+    }
+    .categories-hero .badge {
+      display: inline-block;
+      background: #2d5e4b;
+      color: white;
+      padding: 0.3rem 2rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      margin-top: 1rem;
+    }
+
+    /* category cards */
+    .category-mosaic {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .category-card {
+      background: #fcf8f0;
+      padding: 1.8rem 1.8rem 2rem;
+      border-radius: 60px 20px 60px 20px;
+      box-shadow: 0 12px 28px -12px rgba(30, 43, 42, 0.06);
+      border: 1px solid rgba(185, 162, 140, 0.2);
+      transition: all 0.2s ease;
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      border-color: #b9a28c;
+      box-shadow: 0 20px 32px -18px rgba(30, 43, 42, 0.12);
+    }
+    .category-card .cat-icon {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .category-card h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1e2b2a;
+      margin-bottom: 0.3rem;
+    }
+    .category-card p {
+      font-size: 0.95rem;
+      color: #2f3f3d;
+      font-weight: 350;
+      margin-bottom: 1rem;
+    }
+    .category-card .meta {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #b9a28c;
+      font-weight: 500;
+    }
+    .category-card .meta span { margin-right: 0.8rem; }
+
+    .section-intro {
+      font-size: 1.2rem;
+      font-weight: 350;
+      border-left: 4px solid #b9a28c;
+      padding-left: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: #1e2b2a;
+    }
+
+    .highlight-box {
+      background: #eae2d7;
+      padding: 2rem 2.5rem;
+      border-radius: 80px 20px 80px 20px;
+      margin: 2rem 0 0.5rem;
+    }
+    .highlight-box p:last-child { margin-bottom: 0; }
+
+    .categories-footer-note {
+      background: #f2ede4;
+      padding: 2rem 3rem;
+      border-radius: 80px 20px 80px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+    }
+    .categories-footer-note span { font-family: 'EB Garamond', serif; font-size: 1.6rem; }
+
+    /* footer (same as terms/about) */
+    .footer-handcraft {
+      margin-top: 4rem;
+      padding: 3rem 2.5rem 2rem;
+      background: #1e2b2a;
+      color: #d4d9d3;
+      border-radius: 80px 20px 0 0;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      font-weight: 300;
+    }
+    .footer-handcraft .brand-foot {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem;
+      color: #eae2d7;
+    }
+    .footer-handcraft a {
+      color: #b9a28c;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0.25rem 0;
+    }
+    .footer-handcraft a:hover { color: #d9b382; }
+    .footer-handcraft .foot-copy {
+      grid-column: 1 / -1;
+      border-top: 1px solid #3d4f4c;
+      padding-top: 1.5rem;
+      font-size: 0.8rem;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 1000px) {
+      .footer-handcraft { grid-template-columns: 1fr 1fr; }
+      .categories-hero p { max-width: 100%; }
+      .category-mosaic { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .nav-floating { flex-direction: column; gap: 0.5rem; align-items: start; }
+      .nav-links { gap: 1rem; }
+      .categories-hero { padding: 2rem; }
+      .categories-hero h1 { font-size: 2.8rem; }
+      .footer-handcraft { grid-template-columns: 1fr; }
+      .categories-footer-note { flex-direction: column; align-items: start; gap: 1rem; }
+    }
+    .text-gold { color: #b68b5c; }
+    .bg-warm { background: #f2ede4; }
+  </style>
+</head>
+<body>
+
+<!-- navigation: floating, consistent -->
+<nav class="nav-floating">
+  <a href="#" class="logo">Penthora <span>Willowmere</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="terms.html">Terms Of Privacy</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="cookies.html">Cookies Policy</a></li>
+    <li><a href="disclaimer.html">Disclaimer</a></li>
+    <li><a href="categories.html" class="active">Categories</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+  <div class="categories-grid">
+
+    <!-- CATEGORIES HERO -->
+    <section class="categories-hero">
+      <h1>Garden <i>Categories</i></h1>
+      <p>Navigate the Alcove — every path leads to a different corner of botanical wisdom, from soil secrets to floral philosophy.</p>
+      <span class="badge">🌱 12 categories · 2026</span>
+    </section>
+
+    <!-- INTRO + MOSAIC -->
+    <div class="section-intro">
+      <span style="font-weight:500;">Explore by theme</span> — each category is a living collection of essays, guides, and field notes.
+    </div>
+
+    <div class="category-mosaic">
+      <!-- card 1 -->
+      <div class="category-card">
+        <span class="cat-icon">🌿</span>
+        <h3>Perennial Wisdom</h3>
+        <p>Deep dives into plants that return year after year, and the quiet rhythms they teach us.</p>
+        <div class="meta"><span>📄 18 articles</span> <span>✍️ 6 authors</span></div>
+      </div>
+      <!-- card 2 -->
+      <div class="category-card">
+        <span class="cat-icon">🌱</span>
+        <h3>Seed & Soil</h3>
+        <p>From germination to harvest — the science and soul of nurturing life from the earth.</p>
+        <div class="meta"><span>📄 24 articles</span> <span>✍️ 9 authors</span></div>
+      </div>
+      <!-- card 3 -->
+      <div class="category-card">
+        <span class="cat-icon">🌸</span>
+        <h3>Floral Alchemy</h3>
+        <p>Ornamental gardening, cutting flowers, and the art of arranging nature’s palette.</p>
+        <div class="meta"><span>📄 14 articles</span> <span>✍️ 5 authors</span></div>
+      </div>
+      <!-- card 4 -->
+      <div class="category-card">
+        <span class="cat-icon">🌳</span>
+        <h3>Arboreal Notes</h3>
+        <p>Trees, shrubs, and the canopy — long-lived companions of the garden.</p>
+        <div class="meta"><span>📄 11 articles</span> <span>✍️ 4 authors</span></div>
+      </div>
+      <!-- card 5 -->
+      <div class="category-card">
+        <span class="cat-icon">🍅</span>
+        <h3>Kitchen Plot</h3>
+        <p>Edible gardening, heritage vegetables, and the intersection of flavor and earth.</p>
+        <div class="meta"><span>📄 20 articles</span> <span>✍️ 7 authors</span></div>
+      </div>
+      <!-- card 6 -->
+      <div class="category-card">
+        <span class="cat-icon">🐝</span>
+        <h3>Pollinator Corridor</h3>
+        <p>Attracting bees, butterflies, and beneficial insects — building a living ecosystem.</p>
+        <div class="meta"><span>📄 9 articles</span> <span>✍️ 3 authors</span></div>
+      </div>
+      <!-- card 7 -->
+      <div class="category-card">
+        <span class="cat-icon">🌾</span>
+        <h3>Wild & Native</h3>
+        <p>Celebrating indigenous plants, meadows, and the untamed beauty of local flora.</p>
+        <div class="meta"><span>📄 16 articles</span> <span>✍️ 6 authors</span></div>
+      </div>
+      <!-- card 8 -->
+      <div class="category-card">
+        <span class="cat-icon">🌻</span>
+        <h3>Seasonal Rhythms</h3>
+        <p>Gardening through the wheel of the year — solstices, frosts, and harvest moons.</p>
+        <div class="meta"><span>📄 22 articles</span> <span>✍️ 8 authors</span></div>
+      </div>
+      <!-- card 9 -->
+      <div class="category-card">
+        <span class="cat-icon">📖</span>
+        <h3>Botanical Lore</h3>
+        <p>Plant folklore, historical gardens, and the stories that grow between the rows.</p>
+        <div class="meta"><span>📄 13 articles</span> <span>✍️ 4 authors</span></div>
+      </div>
+      <!-- card 10 -->
+      <div class="category-card">
+        <span class="cat-icon">🧪</span>
+        <h3>Green Science</h3>
+        <p>Soil biology, permaculture, and the research that deepens our understanding.</p>
+        <div class="meta"><span>📄 17 articles</span> <span>✍️ 7 authors</span></div>
+      </div>
+      <!-- card 11 -->
+      <div class="category-card">
+        <span class="cat-icon">🪴</span>
+        <h3>Container & Urban</h3>
+        <p>Gardening in small spaces — balconies, rooftops, and windowsill abundance.</p>
+        <div class="meta"><span>📄 15 articles</span> <span>✍️ 5 authors</span></div>
+      </div>
+      <!-- card 12 -->
+      <div class="category-card">
+        <span class="cat-icon">🌎</span>
+        <h3>Ethnobotany</h3>
+        <p>Plants and people: traditional uses, cultural connections, and global perspectives.</p>
+        <div class="meta"><span>📄 10 articles</span> <span>✍️ 4 authors</span></div>
+      </div>
+    </div>
+
+    <!-- highlight box: extra category insight -->
+    <div class="highlight-box">
+      <p style="font-family:'EB Garamond',serif; font-size:1.6rem; font-weight:400; color:#1e2b2a;">⬩  wandering through the categories ⬩</p>
+      <p style="margin-top:0.3rem;">Each category is curated with care, blending practical advice with a contemplative tone. Whether you are a seasoned gardener or a curious beginner, the Alcove offers a place to explore.</p>
+    </div>
+
+    <!-- CATEGORIES FOOTER NOTE -->
+    <div class="categories-footer-note">
+      <span>🗂️  all categories · living index</span>
+      <span style="font-size:1rem; font-weight:300;">Penthora Willowmere Alcove · rooted in clarity</span>
+    </div>
+
+  </div> <!-- /categories-grid -->
+</main>
+
+<!-- FOOTER : handcrafted, identical to terms/about -->
+<footer class="footer-handcraft">
+  <div>
+    <div class="brand-foot">Penthora <br>Willowmere</div>
+    <div style="margin-top:0.5rem; font-size:0.9rem;">alcove · since 2023</div>
+    <div style="margin-top:0.5rem; color:#b9a28c;">🌱 authority in botanical wisdom</div>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Explore</strong><br>
+    <a href="#">Blog</a><br>
+    <a href="categories.html">Categories</a><br>
+    <a href="#">Authors</a><br>
+    <a href="#">Archive</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Information</strong><br>
+    <a href="about.html">About</a><br>
+    <a href="#">Contact</a><br>
+    <a href="#">Editorial Policy</a><br>
+    <a href="#">FAQ</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Legal</strong><br>
+    <a href="privacy.html">Privacy Policy</a><br>
+    <a href="terms.html">Terms &amp; Conditions</a><br>
+    <a href="cookies.html">Cookie Policy</a><br>
+    <a href="disclaimer.html">Disclaimer</a>
+  </div>
+  <div class="foot-copy">
+    © 2026 Penthora Willowmere Alcove.  All rights reserved.  Sitemap · Resources
+  </div>
+</footer>
+
+</body>
+</html>

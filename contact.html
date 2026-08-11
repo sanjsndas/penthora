@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Penthora Willowmere Alcove</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: #fcf8f0;
+      color: #1e2b2a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ----- brand identity (same as homepage) ----- */
+    .brand-identity {
+      --primary: #2d5e4b;
+      --secondary: #b9a28c;
+      --accent: #d9b382;
+      --light: #eae2d7;
+      --dark: #1e2b2a;
+      --gold: #b68b5c;
+    }
+
+    /* ----- navigation (floating, unique) ----- */
+    .nav-floating {
+      background: rgba(252, 248, 240, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.75rem 2.5rem;
+      border-bottom: 1px solid rgba(45, 94, 75, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1e2b2a;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      border-right: 2px solid #b9a28c;
+      padding-right: 1.2rem;
+    }
+    .logo span { color: #2d5e4b; font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1e2b2a;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.25s;
+    }
+    .nav-links a:hover { border-bottom-color: #2d5e4b; color: #2d5e4b; }
+
+    /* ----- container ----- */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem 4rem;
+    }
+
+    /* ----- contact page layout (knowledge-hub style) ----- */
+    .contact-hub {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    /* header: alcove style */
+    .contact-header {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      background: #f2ede4;
+      padding: 3rem 3.5rem;
+      border-radius: 120px 40px 120px 40px;
+      box-shadow: 0 20px 40px -18px rgba(30, 43, 42, 0.08);
+      margin-top: 1rem;
+    }
+    .contact-header h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 3.8rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #1e2b2a;
+      letter-spacing: -0.02em;
+    }
+    .contact-header h1 i { color: #2d5e4b; font-style: italic; }
+    .contact-header p {
+      font-size: 1.15rem;
+      color: #2f3f3d;
+      margin: 1.2rem 0 1.8rem;
+      max-width: 90%;
+      font-weight: 300;
+    }
+    .contact-illustration {
+      background: #d4c9b8;
+      border-radius: 80px 20px 80px 20px;
+      padding: 1rem;
+      box-shadow: 0 30px 30px -20px rgba(0,0,0,0.1);
+    }
+    .contact-illustration svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 60px 10px 60px 10px;
+      filter: saturate(0.92) contrast(1.05);
+    }
+
+    /* two-column contact form + details */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 3rem;
+      background: #fcf8f0;
+      padding: 2.5rem 3rem;
+      border-radius: 80px 20px 80px 20px;
+      border: 1px solid #eae2d7;
+    }
+    .contact-form h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      border-left: 8px solid #b9a28c;
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      color: #1e2b2a;
+      margin-bottom: 0.3rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      background: #f2ede4;
+      border: 1px solid #ddd6cb;
+      border-radius: 60px 12px 60px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: #1e2b2a;
+      transition: 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #2d5e4b;
+      background: #fcf8f0;
+      box-shadow: 0 0 0 3px rgba(45, 94, 75, 0.1);
+    }
+    .form-group textarea { min-height: 140px; resize: vertical; }
+    .btn-submit {
+      background: #2d5e4b;
+      color: white;
+      border: none;
+      padding: 0.9rem 2.8rem;
+      border-radius: 60px 12px 60px 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 8px 14px -8px rgba(45, 94, 75, 0.2);
+    }
+    .btn-submit:hover {
+      background: #1e3f33;
+      transform: scale(1.02);
+      box-shadow: 0 12px 20px -10px rgba(45, 94, 75, 0.25);
+    }
+
+    .contact-details {
+      background: #f2ede4;
+      padding: 2rem 2.2rem;
+      border-radius: 60px 12px 60px 12px;
+      align-self: start;
+    }
+    .contact-details h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #b9a28c;
+      padding-bottom: 0.5rem;
+    }
+    .contact-details p {
+      margin-bottom: 1.2rem;
+      font-weight: 350;
+      color: #1f302e;
+    }
+    .contact-details .detail-item {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+    }
+    .contact-details .detail-item strong {
+      color: #2d5e4b;
+      font-weight: 600;
+      min-width: 70px;
+    }
+    .contact-details .social-links {
+      margin-top: 1.8rem;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .contact-details .social-links a {
+      background: #fcf8f0;
+      padding: 0.5rem 1.4rem;
+      border-radius: 60px 8px 60px 8px;
+      text-decoration: none;
+      color: #1e2b2a;
+      border: 1px solid #ddd6cb;
+      font-size: 0.9rem;
+      transition: 0.15s;
+    }
+    .contact-details .social-links a:hover {
+      background: #2d5e4b;
+      color: white;
+      border-color: #2d5e4b;
+    }
+
+    /* FAQ block (long-form style) */
+    .faq-contact {
+      background: #eae2d7;
+      padding: 3rem 4rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+    }
+    .faq-contact h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .faq-contact details {
+      background: #fcf8f0;
+      padding: 1.2rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd6cb;
+    }
+    .faq-contact summary {
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #1e2b2a;
+      font-family: 'EB Garamond', serif;
+      font-size: 1.4rem;
+    }
+    .faq-contact summary:hover { color: #2d5e4b; }
+    .faq-contact p { margin-top: 0.8rem; color: #1f302e; }
+
+    /* footer (same as homepage) */
+    .footer-handcraft {
+      margin-top: 4rem;
+      padding: 3rem 2.5rem 2rem;
+      background: #1e2b2a;
+      color: #d4d9d3;
+      border-radius: 80px 20px 0 0;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      font-weight: 300;
+    }
+    .footer-handcraft .brand-foot {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem;
+      color: #eae2d7;
+    }
+    .footer-handcraft a {
+      color: #b9a28c;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0.25rem 0;
+    }
+    .footer-handcraft a:hover { color: #d9b382; }
+    .footer-handcraft .foot-copy {
+      grid-column: 1 / -1;
+      border-top: 1px solid #3d4f4c;
+      padding-top: 1.5rem;
+      font-size: 0.8rem;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    /* responsiveness */
+    @media (max-width: 1000px) {
+      .contact-header { grid-template-columns: 1fr; padding: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-handcraft { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .nav-floating { flex-direction: column; gap: 0.5rem; align-items: start; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; }
+      .contact-grid { padding: 1.5rem; }
+      .faq-contact { padding: 2rem 1.5rem; }
+      .footer-handcraft { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- navigation (identical to homepage) -->
+<nav class="nav-floating">
+  <a href="index.html" class="logo">Penthora <span>Willowmere</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="terms.html">Terms Of Privacy</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="cookies.html">Cookies Policy</a></li>
+    <li><a href="disclaimer.html">Disclaimer</a></li>
+    <li><a href="categories.html">Categories</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+  <div class="contact-hub">
+
+    <!-- HEADER : alcove style -->
+    <section class="contact-header">
+      <div>
+        <h1>Reach the <i>Willowmere</i> <br />Alcove</h1>
+        <p>We’d love to hear from you — whether it’s a question about soil biology, a suggestion for a future field note, or simply to share your garden story.</p>
+        <div style="display:flex; gap:1rem; font-size:0.9rem; font-weight:400;">
+          <span style="background:#2d5e4b; color:white; padding:0.4rem 1.8rem; border-radius:60px;">send a message</span>
+          <span style="border:1px solid #2d5e4b; padding:0.4rem 1.8rem; border-radius:60px; color:#1e2b2a;">visit us</span>
+        </div>
+      </div>
+      <div class="contact-illustration">
+        <!-- illustration (same style as homepage) -->
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="#b9a28c" />
+          <path d="M80 180 L160 80 L240 140 L320 70 L340 180 L220 230 L120 200 L80 180" fill="#2d5e4b" opacity="0.4" />
+          <circle cx="120" cy="120" r="22" fill="#d9b382" opacity="0.6" />
+          <circle cx="280" cy="100" r="18" fill="#b68b5c" opacity="0.5" />
+          <text x="140" y="250" font-family="'EB Garamond', serif" font-size="24" fill="#fcf8f0" opacity="0.7">✉️</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM + DETAILS (grid) -->
+    <section class="contact-grid">
+      <div class="contact-form">
+        <h2>Write to the <br />Alcove</h2>
+        <form action="#" method="post">
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" placeholder="e.g. Elara Thorne" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="garden@willowmere.alcove" />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option>General inquiry</option>
+              <option>Field notes suggestion</option>
+              <option>Collaboration</option>
+              <option>Press / media</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Share your thoughts, questions, or botanical musings..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send →</button>
+        </form>
+      </div>
+
+      <div class="contact-details">
+        <h3>Alcove <br />details</h3>
+        <p><em>“We reply within 2–3 days, often with a handcrafted response.”</em></p>
+        <div class="detail-item"><strong>📍</strong> Willowmere, Penthora</div>
+        <div class="detail-item"><strong>✉️</strong> hello@willowmere.alcove</div>
+        <div class="detail-item"><strong>📞</strong> +1 (800) 555–GARDEN</div>
+        <div class="detail-item"><strong>🕊️</strong> Mon–Fri · 9am – 5pm (EST)</div>
+
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">Bluesky</a>
+          <a href="#">Pinterest</a>
+          <a href="#">Substack</a>
+        </div>
+        <div style="margin-top:2rem; background:#fcf8f0; padding:0.8rem 1.5rem; border-radius:60px 8px 60px 8px; border:1px solid #ddd6cb;">
+          <span style="font-weight:400;">📬  We read every message.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ : long-form style (like field notes) -->
+    <section class="faq-contact">
+      <h2>Before you write · <br />frequent inquiries</h2>
+      <details>
+        <summary>How soon can I expect a reply?</summary>
+        <p>We aim to respond within 2–3 business days. For urgent matters, please mark your subject line with “URGENT” and we’ll prioritize it.</p>
+      </details>
+      <details>
+        <summary>Do you accept guest contributions?</summary>
+        <p>Yes, we welcome pitches from gardeners, botanists, and writers. Please send a brief outline and your relevant experience to the same form — we’ll review it within a week.</p>
+      </details>
+      <details>
+        <summary>Can I visit the Willowmere Alcove in person?</summary>
+        <p>Penthora Willowmere is a digital sanctuary, but we host occasional open garden days. Subscribe to our newsletter for announcements.</p>
+      </details>
+      <details>
+        <summary>What about permissions &amp; reprints?</summary>
+        <p>All content is © Penthora Willowmere. For reprint requests, please include the specific article and intended use in your message.</p>
+      </details>
+    </section>
+
+  </div> <!-- /contact-hub -->
+</main>
+
+<!-- FOOTER : handcrafted, asymmetrical (same as homepage) -->
+<footer class="footer-handcraft">
+  <div>
+    <div class="brand-foot">Penthora <br />Willowmere</div>
+    <div style="margin-top:0.5rem; font-size:0.9rem;">alcove · since 2023</div>
+    <div style="margin-top:0.5rem; color:#b9a28c;">🌱 authority in botanical wisdom</div>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Explore</strong><br />
+    <a href="#">Blog</a><br />
+    <a href="#">Categories</a><br />
+    <a href="#">Authors</a><br />
+    <a href="#">Archive</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Information</strong><br />
+    <a href="#">About</a><br />
+    <a href="#">Contact</a><br />
+    <a href="#">Editorial Policy</a><br />
+    <a href="#">FAQ</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Legal</strong><br />
+    <a href="#">Privacy Policy</a><br />
+    <a href="#">Terms &amp; Conditions</a><br />
+    <a href="#">Cookie Policy</a><br />
+    <a href="#">Disclaimer</a>
+  </div>
+  <div class="foot-copy">
+    © 2026 Penthora Willowmere Alcove.  All rights reserved.  Sitemap · Resources
+  </div>
+</footer>
+
+</body>
+</html>

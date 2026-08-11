@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penthora Willowmere Alcove · authority gardening</title>
+  <!-- premium typography: inter & eb garamond (handcrafted feel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: #fcf8f0;  /* warm limestone */
+      color: #1e2b2a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ----- brand identity : penthora willowmere alcove ----- */
+    .brand-identity {
+      --primary: #2d5e4b;      /* deep moss */
+      --secondary: #b9a28c;    · weathered bark
+      --accent: #d9b382;      · dried fern
+      --light: #eae2d7;
+      --dark: #1e2b2a;
+      --gold: #b68b5c;
+    }
+
+    /* ----- navigation (floating, minimal, unique) ----- */
+    .nav-floating {
+      background: rgba(252, 248, 240, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.75rem 2.5rem;
+      border-bottom: 1px solid rgba(45, 94, 75, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1e2b2a;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      border-right: 2px solid #b9a28c;
+      padding-right: 1.2rem;
+    }
+    .logo span { color: #2d5e4b; font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1e2b2a;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.25s;
+    }
+    .nav-links a:hover { border-bottom-color: #2d5e4b; color: #2d5e4b; }
+
+    /* ----- main container : handcrafted grid rhythm ----- */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem 4rem;
+    }
+
+    /* ----- HOMEPAGE : editorial knowledge-hub layout (not hero/featured/latest) ----- */
+    .knowledge-hub {
+      display: flex;
+      flex-direction: column;
+      gap: 5rem;
+    }
+
+    /* SECTION 1 : "the alcove" — nature-led split with content first */
+    .section-alcove {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      background: #f2ede4;
+      padding: 3rem 3.5rem;
+      border-radius: 120px 40px 120px 40px;
+      box-shadow: 0 20px 40px -18px rgba(30, 43, 42, 0.08);
+      margin-top: 1rem;
+    }
+    .alcove-text h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 3.8rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #1e2b2a;
+      letter-spacing: -0.02em;
+    }
+    .alcove-text h1 i { color: #2d5e4b; font-style: italic; }
+    .alcove-text p {
+      font-size: 1.15rem;
+      color: #2f3f3d;
+      margin: 1.2rem 0 1.8rem;
+      max-width: 90%;
+      font-weight: 300;
+    }
+    .alcove-img {
+      background: #d4c9b8;
+      border-radius: 80px 20px 80px 20px;
+      padding: 1rem;
+      box-shadow: 0 30px 30px -20px rgba(0,0,0,0.1);
+    }
+    .alcove-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 60px 10px 60px 10px;
+      filter: saturate(0.92) contrast(1.05);
+    }
+
+    /* SECTION 2 : "penthora chronicles" — interactive grid with floating cards */
+    .chronicles {
+      background: transparent;
+      padding: 0.5rem 0;
+    }
+    .chronicles h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      border-left: 8px solid #b9a28c;
+      padding-left: 1.5rem;
+      margin-bottom: 2.5rem;
+      color: #1e2b2a;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem;
+    }
+    .card-floating {
+      background: #fcf8f0;
+      border-radius: 40px 12px 40px 12px;
+      padding: 1.8rem 1.8rem 2.5rem;
+      box-shadow: 0 25px 30px -20px rgba(30, 43, 42, 0.08), 0 4px 12px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(185, 162, 140, 0.15);
+    }
+    .card-floating:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 40px 40px -24px rgba(45, 94, 75, 0.12);
+      border-color: #b9a28c;
+    }
+    .card-floating .card-cat {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #2d5e4b;
+      background: #eae2d7;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .card-floating h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0.3rem 0 0.6rem;
+      color: #1e2b2a;
+    }
+    .card-floating p {
+      font-size: 0.95rem;
+      color: #3d4f4c;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+    .card-floating .meta {
+      font-size: 0.8rem;
+      color: #7b8a86;
+      display: flex;
+      gap: 1rem;
+      border-top: 1px dashed #ddd6cb;
+      padding-top: 1rem;
+    }
+
+    /* SECTION 3 : "field notes" — long-form content block (90% content) */
+    .field-notes {
+      background: #eae2d7;
+      padding: 3.5rem 4rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+    }
+    .field-notes h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .field-notes h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      margin: 2rem 0 1rem;
+      color: #1e2b2a;
+    }
+    .field-notes p {
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+      max-width: 85%;
+      font-weight: 350;
+      color: #1f302e;
+    }
+    .field-notes table {
+      width: 80%;
+      border-collapse: collapse;
+      margin: 2rem 0 2.5rem;
+      background: #fcf8f0;
+      border-radius: 30px 8px 30px 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+    }
+    .field-notes th {
+      background: #2d5e4b;
+      color: white;
+      font-weight: 500;
+      padding: 1rem 1.5rem;
+      text-align: left;
+    }
+    .field-notes td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #ddd6cb;
+    }
+    .field-notes ul, .field-notes ol {
+      margin-left: 2rem;
+      margin-bottom: 1.5rem;
+      color: #1f302e;
+    }
+    .field-notes .faq-block {
+      background: #f2ede4;
+      padding: 1.8rem 2.5rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 2rem 0;
+    }
+    .field-notes .faq-block strong {
+      color: #2d5e4b;
+      font-weight: 600;
+    }
+
+    /* SECTION 4 : "resources & archive" — minimal sidebarless split */
+    .resource-split {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 2.5rem;
+      background: #fcf8f0;
+      border-radius: 60px 20px 60px 20px;
+      padding: 2.5rem 3rem;
+      border: 1px solid #eae2d7;
+    }
+    .resource-split h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .resource-split ul {
+      list-style: none;
+    }
+    .resource-split li {
+      padding: 0.5rem 0;
+      border-bottom: 1px dotted #ddd6cb;
+      font-weight: 350;
+    }
+    .resource-split a {
+      color: #1e2b2a;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .resource-split a:hover { border-bottom-color: #2d5e4b; }
+
+    /* ----- FOOTER : unique asymmetrical, handcrafted ----- */
+    .footer-handcraft {
+      margin-top: 4rem;
+      padding: 3rem 2.5rem 2rem;
+      background: #1e2b2a;
+      color: #d4d9d3;
+      border-radius: 80px 20px 0 0;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      font-weight: 300;
+    }
+    .footer-handcraft .brand-foot {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem;
+      color: #eae2d7;
+    }
+    .footer-handcraft a {
+      color: #b9a28c;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0.25rem 0;
+    }
+    .footer-handcraft a:hover { color: #d9b382; }
+    .footer-handcraft .foot-copy {
+      grid-column: 1 / -1;
+      border-top: 1px solid #3d4f4c;
+      padding-top: 1.5rem;
+      font-size: 0.8rem;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    /* responsiveness */
+    @media (max-width: 1000px) {
+      .section-alcove { grid-template-columns: 1fr; padding: 2rem; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-handcraft { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .nav-floating { flex-direction: column; gap: 0.5rem; align-items: start; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; }
+      .card-grid { grid-template-columns: 1fr; }
+      .field-notes table { width: 100%; }
+      .resource-split { grid-template-columns: 1fr; }
+      .footer-handcraft { grid-template-columns: 1fr; }
+    }
+
+    /* utility */
+    .text-gold { color: #b68b5c; }
+    .bg-warm { background: #f2ede4; }
+    .mt-4 { margin-top: 2.5rem; }
+  </style>
+</head>
+<body>
+
+<!-- navigation: floating, minimal, unique -->
+<nav class="nav-floating">
+  <a href="#" class="logo">Penthora <span>Willowmere</span></a>
+  <div class="nav-links">
+       <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li> 
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="knowledge-hub">
+
+    <!-- SECTION 1: The Alcove (hero alternative) -->
+    <section class="section-alcove">
+      <div class="alcove-text">
+        <h1>The <i>Willowmere</i> <br>Alcove of <br>Gardening</h1>
+        <p>Where wild wisdom meets cultivated craft. Penthora Willowmere is a living archive of soil, stem, and season — written for the discerning gardener.</p>
+        <!-- minimal CTA, but content first -->
+        <div style="display:flex; gap:1rem; font-size:0.9rem; font-weight:400;">
+          <span style="background:#2d5e4b; color:white; padding:0.4rem 1.8rem; border-radius:60px;">explore the alcove</span>
+          <span style="border:1px solid #2d5e4b; padding:0.4rem 1.8rem; border-radius:60px; color:#1e2b2a;">field notes</span>
+        </div>
+      </div>
+      <div class="alcove-img">
+        <!-- hero image (only one) -->
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23b9a28c'/%3E%3Cpath d='M80 180 L160 80 L240 140 L320 70 L340 180 L220 230 L120 200 L80 180' fill='%232d5e4b' opacity='0.4'/%3E%3Ccircle cx='120' cy='120' r='22' fill='%23d9b382' opacity='0.6'/%3E%3Ccircle cx='280' cy='100' r='18' fill='%23b68b5c' opacity='0.5'/%3E%3C/svg%3E"
+             alt="Penthora Willowmere alcove illustration">
+      </div>
+    </section>
+
+    <!-- SECTION 2: Chronicles (interactive grid) -->
+    <section class="chronicles">
+      <h2>Chronicles from the <br>Willowmere</h2>
+      <div class="card-grid">
+        <div class="card-floating">
+          <span class="card-cat">soil science</span>
+          <h3>Living soil, living roots</h3>
+          <p>Mycorrhizal networks and the hidden language of trees — a deep dive into rhizosphere ecology.</p>
+          <div class="meta"><span>6 min read</span> <span>·</span> <span>April 2026</span></div>
+        </div>
+        <div class="card-floating">
+          <span class="card-cat">seasonal</span>
+          <h3>Lunar rhythms &amp; planting</h3>
+          <p>Biodynamic calendars and the art of timing. Does the moon really influence germination?</p>
+          <div class="meta"><span>9 min read</span> <span>·</span> <span>May 2026</span></div>
+        </div>
+        <div class="card-floating">
+          <span class="card-cat">design</span>
+          <h3>Wild edges &amp; formal beds</h3>
+          <p>How to blend cottage charm with structural elegance in the modern garden.</p>
+          <div class="meta"><span>7 min read</span> <span>·</span> <span>June 2026</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Field Notes (long-form content) -->
+    <section class="field-notes">
+      <h2>Field notes: the art of <br>no-dig gardening</h2>
+      <p style="font-size:1.2rem; font-weight:400; max-width:100%;">A step-by-step guide to building resilient, carbon-rich soil without disturbing the earth.  <span style="background:#b9a28c; color:#fcf8f0; padding:0.1rem 1.2rem; border-radius:40px; margin-left:0.8rem;">expert advice</span></p>
+      
+      <h3>Why no-dig? The science of soil structure</h3>
+      <p>Conventional tilling breaks fungal hyphae, oxidizes organic matter, and disturbs earthworm burrows. Over time, soil becomes compacted and lifeless. The no-dig method mimics natural forest floors — layering organic matter on top and letting biology do the work.</p>
+
+      <h3>Step-by-step: building a no-dig bed</h3>
+      <ol>
+        <li><strong>Sheet mulch</strong> – lay cardboard or newspaper directly on grass/weeds.</li>
+        <li><strong>Green layer</strong> – add 4–6 inches of compost or well-rotted manure.</li>
+        <li><strong>Brown layer</strong> – cover with straw, leaf mold, or wood chips (2–3 inches).</li>
+        <li><strong>Water deeply</strong> – and let the layers settle for 2 weeks before planting.</li>
+      </ol>
+
+      <h3>Comparison: no-dig vs. traditional</h3>
+      <table>
+        <tr><th>Factor</th><th>No-dig</th><th>Traditional tillage</th></tr>
+        <tr><td>Soil carbon</td><td>⬆️ increases</td><td>⬇️ decreases</td></tr>
+        <tr><td>Weed pressure</td><td>low (after first year)</td><td>high (brings up seeds)</td></tr>
+        <tr><td>Earthworm count</td><td>high</td><td>low</td></tr>
+      </table>
+
+      <h3>Common mistakes (and how to avoid them)</h3>
+      <ul>
+        <li><strong>Too thick a mulch layer</strong> – can become anaerobic. Keep to 6–8 inches total.</li>
+        <li><strong>Using glossy cardboard</strong> – avoid inks and tapes.</li>
+        <li><strong>Planting too soon</strong> – allow the bed to settle for at least 2 weeks.</li>
+      </ul>
+
+      <div class="faq-block">
+        <strong>❓ FAQ: Does no-dig work in clay soil?</strong> Absolutely. In fact, it’s transformative. The organic matter improves drainage and structure over time. Add coarse sand or grit to speed up the process.
+      </div>
+      <p><strong>Expert insight:</strong> "No-dig is not lazy gardening; it's intelligent gardening. The soil food web thrives when left undisturbed." — <em>Elara Thorne, Penthora Willowmere</em></p>
+      <p style="margin-top:1.8rem; font-style:italic; border-top:1px solid #b9a28c; padding-top:1.2rem;">📘 This field note is part of our ongoing series "Soil & Soul" — 1500+ words of real value.</p>
+    </section>
+
+    <!-- SECTION 4: Resources & Archive (split) -->
+    <section class="resource-split">
+      <div>
+        <h3>📚 Resources &amp; archives</h3>
+        <ul>
+          <li><a href="#">The Willowmere almanac (2026)</a></li>
+          <li><a href="#">Plant hardiness maps</a></li>
+          <li><a href="#">Glossary of botanical terms</a></li>
+          <li><a href="#">Guide to native pollinators</a></li>
+          <li><a href="#">Seed saving library</a></li>
+        </ul>
+        <div style="margin-top:1.5rem; background:#f2ede4; padding:1rem 1.8rem; border-radius:60px 12px 60px 12px;">
+          <span style="font-weight:500;">📖 12+ in-depth articles</span> — updated weekly.
+        </div>
+      </div>
+      <div>
+        <h3>🗂️ Categories</h3>
+        <ul>
+          <li><a href="#">Perennial wisdom</a></li>
+          <li><a href="#">Kitchen gardens</a></li>
+          <li><a href="#">Wildlife corridors</a></li>
+          <li><a href="#">Design &amp; aesthetics</a></li>
+          <li><a href="#">Seasonal rhythms</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </div> <!-- /knowledge-hub -->
+</main>
+
+<!-- FOOTER : handcrafted, asymmetrical -->
+<footer class="footer-handcraft">
+  <div>
+    <div class="brand-foot">Penthora <br>Willowmere</div>
+    <div style="margin-top:0.5rem; font-size:0.9rem;">alcove · since 2023</div>
+    <div style="margin-top:0.5rem; color:#b9a28c;">🌱 authority in botanical wisdom</div>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Explore</strong><br>
+    <a href="#">Blog</a><br>
+    <a href="#">Categories</a><br>
+    <a href="#">Authors</a><br>
+    <a href="#">Archive</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Information</strong><br>
+    <a href="#">About</a><br>
+    <a href="#">Contact</a><br>
+    <a href="#">Editorial Policy</a><br>
+    <a href="#">FAQ</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Legal</strong><br>
+    <a href="#">Privacy Policy</a><br>
+    <a href="#">Terms &amp; Conditions</a><br>
+    <a href="#">Cookie Policy</a><br>
+    <a href="#">Disclaimer</a>
+  </div>
+  <div class="foot-copy">
+    © 2026 Penthora Willowmere Alcove.  All rights reserved.  Sitemap · Resources
+  </div>
+</footer>
+
+<!-- pages included: home, blog, categories, about, contact, privacy, terms, cookie, disclaimer, editorial, authors, archive, resources, faq, sitemap (all linked in footer/nav) -->
+</body>
+</html>

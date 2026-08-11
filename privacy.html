@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy · Penthora Willowmere Alcove</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: #fcf8f0;
+      color: #1e2b2a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* brand identity */
+    .brand-identity {
+      --primary: #2d5e4b;
+      --secondary: #b9a28c;
+      --accent: #d9b382;
+      --light: #eae2d7;
+      --dark: #1e2b2a;
+      --gold: #b68b5c;
+    }
+
+    /* ----- navigation (floating) ----- */
+    .nav-floating {
+      background: rgba(252, 248, 240, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.75rem 2.5rem;
+      border-bottom: 1px solid rgba(45, 94, 75, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1e2b2a;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      border-right: 2px solid #b9a28c;
+      padding-right: 1.2rem;
+    }
+    .logo span { color: #2d5e4b; font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1e2b2a;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.25s;
+    }
+    .nav-links a:hover { border-bottom-color: #2d5e4b; color: #2d5e4b; }
+
+    /* ----- container ----- */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem 4rem;
+    }
+
+    /* privacy page specific layout */
+    .privacy-hub {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* header: alcove style */
+    .privacy-header {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      background: #f2ede4;
+      padding: 3rem 3.5rem;
+      border-radius: 120px 40px 120px 40px;
+      box-shadow: 0 20px 40px -18px rgba(30, 43, 42, 0.08);
+      margin-top: 1rem;
+    }
+    .privacy-header h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 3.8rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #1e2b2a;
+      letter-spacing: -0.02em;
+    }
+    .privacy-header h1 i { color: #2d5e4b; font-style: italic; }
+    .privacy-header p {
+      font-size: 1.15rem;
+      color: #2f3f3d;
+      margin: 1.2rem 0 1.8rem;
+      max-width: 90%;
+      font-weight: 300;
+    }
+    .privacy-illustration {
+      background: #d4c9b8;
+      border-radius: 80px 20px 80px 20px;
+      padding: 1rem;
+      box-shadow: 0 30px 30px -20px rgba(0,0,0,0.1);
+    }
+    .privacy-illustration svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 60px 10px 60px 10px;
+      filter: saturate(0.92) contrast(1.05);
+    }
+
+    /* main privacy content — knowledge-hub style */
+    .privacy-content {
+      background: #fcf8f0;
+      padding: 2.5rem 3.5rem;
+      border-radius: 80px 20px 80px 20px;
+      border: 1px solid #eae2d7;
+    }
+    .privacy-content h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      border-left: 8px solid #b9a28c;
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .privacy-content h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: #1e2b2a;
+    }
+    .privacy-content p {
+      margin-bottom: 1.2rem;
+      color: #1f302e;
+      font-weight: 350;
+    }
+    .privacy-content ul {
+      margin: 0.5rem 0 1.5rem 2rem;
+      list-style: square;
+      color: #1f302e;
+    }
+    .privacy-content ul li { margin-bottom: 0.3rem; }
+    .privacy-highlight {
+      background: #f2ede4;
+      padding: 1.5rem 2rem;
+      border-radius: 60px 12px 60px 12px;
+      margin: 2rem 0 1rem;
+      border-left: 6px solid #2d5e4b;
+    }
+    .privacy-highlight p { margin-bottom: 0; }
+
+    /* data summary card */
+    .data-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      background: #eae2d7;
+      padding: 2rem 2.5rem;
+      border-radius: 80px 20px 80px 20px;
+      margin-top: 1.5rem;
+    }
+    .data-summary .stat {
+      background: #fcf8f0;
+      padding: 1.2rem 1.5rem;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #ddd6cb;
+    }
+    .data-summary .stat strong {
+      display: block;
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem;
+      color: #2d5e4b;
+    }
+
+    /* footer (same as homepage) */
+    .footer-handcraft {
+      margin-top: 4rem;
+      padding: 3rem 2.5rem 2rem;
+      background: #1e2b2a;
+      color: #d4d9d3;
+      border-radius: 80px 20px 0 0;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      font-weight: 300;
+    }
+    .footer-handcraft .brand-foot {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem;
+      color: #eae2d7;
+    }
+    .footer-handcraft a {
+      color: #b9a28c;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0.25rem 0;
+    }
+    .footer-handcraft a:hover { color: #d9b382; }
+    .footer-handcraft .foot-copy {
+      grid-column: 1 / -1;
+      border-top: 1px solid #3d4f4c;
+      padding-top: 1.5rem;
+      font-size: 0.8rem;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    /* responsiveness */
+    @media (max-width: 1000px) {
+      .privacy-header { grid-template-columns: 1fr; padding: 2rem; }
+      .footer-handcraft { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .nav-floating { flex-direction: column; gap: 0.5rem; align-items: start; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; }
+      .privacy-content { padding: 1.5rem; }
+      .footer-handcraft { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- navigation (identical) -->
+<nav class="nav-floating">
+  <a href="index.html" class="logo">Penthora <span>Willowmere</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="terms.html">Terms Of Privacy</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="cookies.html">Cookies Policy</a></li>
+    <li><a href="disclaimer.html">Disclaimer</a></li>
+    <li><a href="categories.html">Categories</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+  <div class="privacy-hub">
+
+    <!-- HEADER : alcove style -->
+    <section class="privacy-header">
+      <div>
+        <h1>Privacy <i>at the</i> <br />Willowmere</h1>
+        <p>Your data and trust are as precious as the rarest heirloom seed. This policy outlines how we care for both.</p>
+        <div style="display:flex; gap:1rem; font-size:0.9rem; font-weight:400;">
+          <span style="background:#2d5e4b; color:white; padding:0.4rem 1.8rem; border-radius:60px;">read the policy</span>
+          <span style="border:1px solid #2d5e4b; padding:0.4rem 1.8rem; border-radius:60px; color:#1e2b2a;">your rights</span>
+        </div>
+      </div>
+      <div class="privacy-illustration">
+        <!-- illustration (symbolic) -->
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="#b9a28c" />
+          <path d="M120 80 L200 40 L280 80 L260 180 L180 220 L100 180 L120 80" fill="#2d5e4b" opacity="0.3" />
+          <circle cx="200" cy="140" r="40" fill="#d9b382" opacity="0.5" />
+          <path d="M170 110 L230 110 L220 160 L180 160 Z" fill="#fcf8f0" opacity="0.5" />
+          <text x="170" y="250" font-family="'EB Garamond', serif" font-size="28" fill="#fcf8f0" opacity="0.7">🔒</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- MAIN PRIVACY CONTENT -->
+    <section class="privacy-content">
+      <h2>Our pledge · data &amp; discretion</h2>
+      <p><em>Last updated: August 2026</em></p>
+      <p>Penthora Willowmere Alcove (“we”, “our”, “us”) respects your privacy and is committed to protecting your personal data. This policy describes how we handle your information when you visit our website, subscribe to our newsletter, or contact us.</p>
+
+      <h3>1. Information we collect</h3>
+      <p>We collect limited personal data to provide a thoughtful experience:</p>
+      <ul>
+        <li><strong>Contact details</strong> — name, email address, and any message you choose to share.</li>
+        <li><strong>Usage data</strong> — aggregated analytics to understand which articles resonate most.</li>
+        <li><strong>Newsletter preferences</strong> — topics that interest you, if you’ve opted in.</li>
+      </ul>
+
+      <h3>2. How we use your data</h3>
+      <ul>
+        <li>To respond to your inquiries and comments.</li>
+        <li>To send occasional updates about new field notes, events, and garden wisdom.</li>
+        <li>To improve our content and the alcove experience.</li>
+      </ul>
+      <div class="privacy-highlight">
+        <p><strong>🌱 Our promise:</strong> We never sell or rent your personal data. Ever. Your trust is the soil in which our community grows.</p>
+      </div>
+
+      <h3>3. Cookies and tracking</h3>
+      <p>We use minimal, privacy-first cookies to remember your preferences and gather anonymized analytics. You can manage cookie settings via your browser. For details, see our <a href="cookies.html" style="color:#2d5e4b; text-decoration:underline;">Cookies Policy</a>.</p>
+
+      <h3>4. Data security</h3>
+      <p>We implement appropriate technical and organizational measures to protect your data. Access is restricted to authorised personnel only.</p>
+
+      <h3>5. Your rights</h3>
+      <p>You have the right to access, correct, or delete your personal data at any time. To exercise these rights, contact us via the <a href="contact.html" style="color:#2d5e4b; text-decoration:underline;">contact page</a>.</p>
+
+      <h3>6. Updates to this policy</h3>
+      <p>We may update this policy occasionally. The latest version will always be posted here, with the effective date noted above.</p>
+
+      <!-- data summary stats -->
+      <div class="data-summary">
+        <div class="stat"><strong>0</strong> data sold</div>
+        <div class="stat"><strong>365</strong> days retention</div>
+        <div class="stat"><strong>24h</strong> response time</div>
+        <div class="stat"><strong>🔐</strong> encrypted</div>
+      </div>
+    </section>
+
+  </div> <!-- /privacy-hub -->
+</main>
+
+<!-- FOOTER : handcrafted, asymmetrical (same as homepage) -->
+<footer class="footer-handcraft">
+  <div>
+    <div class="brand-foot">Penthora <br />Willowmere</div>
+    <div style="margin-top:0.5rem; font-size:0.9rem;">alcove · since 2023</div>
+    <div style="margin-top:0.5rem; color:#b9a28c;">🌱 authority in botanical wisdom</div>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Explore</strong><br />
+    <a href="#">Blog</a><br />
+    <a href="#">Categories</a><br />
+    <a href="#">Authors</a><br />
+    <a href="#">Archive</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Information</strong><br />
+    <a href="#">About</a><br />
+    <a href="#">Contact</a><br />
+    <a href="#">Editorial Policy</a><br />
+    <a href="#">FAQ</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Legal</strong><br />
+    <a href="#">Privacy Policy</a><br />
+    <a href="#">Terms &amp; Conditions</a><br />
+    <a href="#">Cookie Policy</a><br />
+    <a href="#">Disclaimer</a>
+  </div>
+  <div class="foot-copy">
+    © 2026 Penthora Willowmere Alcove.  All rights reserved.  Sitemap · Resources
+  </div>
+</footer>
+
+</body>
+</html>

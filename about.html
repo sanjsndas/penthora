@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Penthora Willowmere Alcove</title>
+  <!-- premium typography: inter & eb garamond (handcrafted feel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: #fcf8f0;  /* warm limestone */
+      color: #1e2b2a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ----- brand identity : penthora willowmere alcove ----- */
+    .brand-identity {
+      --primary: #2d5e4b;      /* deep moss */
+      --secondary: #b9a28c;    /* weathered bark */
+      --accent: #d9b382;      /* dried fern */
+      --light: #eae2d7;
+      --dark: #1e2b2a;
+      --gold: #b68b5c;
+    }
+
+    /* ----- navigation (floating, minimal, unique) ----- */
+    .nav-floating {
+      background: rgba(252, 248, 240, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.75rem 2.5rem;
+      border-bottom: 1px solid rgba(45, 94, 75, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1e2b2a;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      border-right: 2px solid #b9a28c;
+      padding-right: 1.2rem;
+    }
+    .logo span { color: #2d5e4b; font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1e2b2a;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.25s;
+    }
+    .nav-links a:hover { border-bottom-color: #2d5e4b; color: #2d5e4b; }
+
+    /* ----- main container : handcrafted grid rhythm ----- */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem 4rem;
+    }
+
+    /* ----- ABOUT PAGE : editorial, content-rich, organic ----- */
+    .about-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    /* hero section — about intro */
+    .about-intro {
+      background: #f2ede4;
+      padding: 4rem 4rem 3.5rem;
+      border-radius: 120px 40px 120px 40px;
+      box-shadow: 0 20px 40px -18px rgba(30, 43, 42, 0.08);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-intro h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 4.2rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #1e2b2a;
+      letter-spacing: -0.02em;
+    }
+    .about-intro h1 i { color: #2d5e4b; font-style: italic; }
+    .about-intro p {
+      font-size: 1.2rem;
+      color: #2f3f3d;
+      margin: 1.2rem 0 1.8rem;
+      max-width: 90%;
+      font-weight: 300;
+    }
+    .about-img {
+      background: #d4c9b8;
+      border-radius: 80px 20px 80px 20px;
+      padding: 1rem;
+      box-shadow: 0 30px 30px -20px rgba(0,0,0,0.1);
+    }
+    .about-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 60px 10px 60px 10px;
+      filter: saturate(0.92) contrast(1.05);
+    }
+
+    /* about manifesto — long-form content */
+    .manifesto {
+      background: #fcf8f0;
+      padding: 2rem 0;
+    }
+    .manifesto h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      border-left: 8px solid #b9a28c;
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+      color: #1e2b2a;
+    }
+    .manifesto p {
+      font-size: 1.08rem;
+      margin-bottom: 1.4rem;
+      max-width: 85%;
+      font-weight: 350;
+      color: #1f302e;
+    }
+    .manifesto blockquote {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-style: italic;
+      color: #2d5e4b;
+      padding: 1.5rem 2.5rem;
+      background: #eae2d7;
+      border-radius: 80px 20px 80px 20px;
+      margin: 2rem 0;
+      max-width: 80%;
+    }
+
+    /* team / ethos grid */
+    .ethos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem;
+      margin: 2.5rem 0 1rem;
+    }
+    .ethos-card {
+      background: #f2ede4;
+      border-radius: 40px 12px 40px 12px;
+      padding: 2rem 1.8rem;
+      border: 1px solid rgba(185, 162, 140, 0.15);
+      transition: all 0.2s;
+    }
+    .ethos-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 30px -20px rgba(45, 94, 75, 0.12);
+      border-color: #b9a28c;
+    }
+    .ethos-card h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1e2b2a;
+    }
+    .ethos-card p {
+      font-size: 0.95rem;
+      color: #3d4f4c;
+      font-weight: 300;
+    }
+
+    /* timeline / milestones */
+    .timeline {
+      background: #eae2d7;
+      padding: 3.5rem 4rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+    }
+    .timeline h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .timeline ul {
+      list-style: none;
+      margin-left: 0;
+    }
+    .timeline li {
+      padding: 0.8rem 0;
+      border-bottom: 1px dashed #b9a28c;
+      display: flex;
+      gap: 2rem;
+      font-size: 1.05rem;
+    }
+    .timeline .year {
+      font-weight: 600;
+      color: #2d5e4b;
+      min-width: 5rem;
+    }
+
+    /* footer & responsiveness (same as index) */
+    .footer-handcraft {
+      margin-top: 4rem;
+      padding: 3rem 2.5rem 2rem;
+      background: #1e2b2a;
+      color: #d4d9d3;
+      border-radius: 80px 20px 0 0;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      font-weight: 300;
+    }
+    .footer-handcraft .brand-foot {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem;
+      color: #eae2d7;
+    }
+    .footer-handcraft a {
+      color: #b9a28c;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0.25rem 0;
+    }
+    .footer-handcraft a:hover { color: #d9b382; }
+    .footer-handcraft .foot-copy {
+      grid-column: 1 / -1;
+      border-top: 1px solid #3d4f4c;
+      padding-top: 1.5rem;
+      font-size: 0.8rem;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 1000px) {
+      .about-intro { grid-template-columns: 1fr; padding: 2rem; }
+      .ethos-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-handcraft { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .nav-floating { flex-direction: column; gap: 0.5rem; align-items: start; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; }
+      .ethos-grid { grid-template-columns: 1fr; }
+      .timeline { padding: 2rem; }
+      .about-intro h1 { font-size: 2.8rem; }
+      .footer-handcraft { grid-template-columns: 1fr; }
+      .manifesto p { max-width: 100%; }
+    }
+    .text-gold { color: #b68b5c; }
+    .bg-warm { background: #f2ede4; }
+  </style>
+</head>
+<body>
+
+<!-- navigation: floating, consistent -->
+<nav class="nav-floating">
+  <a href="#" class="logo">Penthora <span>Willowmere</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" style="border-bottom-color:#2d5e4b;">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="terms.html">Terms Of Privacy</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="cookies.html">Cookies Policy</a></li>
+    <li><a href="disclaimer.html">Disclaimer</a></li>
+    <li><a href="categories.html">Categories</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+  <div class="about-grid">
+
+    <!-- ABOUT INTRO : hero-like -->
+    <section class="about-intro">
+      <div>
+        <h1>About the <i>Alcove</i></h1>
+        <p>Penthora Willowmere is not a garden — it is a living library. Rooted in the quiet wisdom of the soil, we cultivate knowledge as carefully as we tend perennials.</p>
+        <div style="display:flex; gap:1rem; font-size:0.9rem; font-weight:400; flex-wrap:wrap;">
+          <span style="background:#2d5e4b; color:white; padding:0.4rem 1.8rem; border-radius:60px;">our ethos</span>
+          <span style="border:1px solid #2d5e4b; padding:0.4rem 1.8rem; border-radius:60px; color:#1e2b2a;">the willowmere</span>
+        </div>
+      </div>
+      <div class="about-img">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23b9a28c'/%3E%3Cpath d='M60 200 L140 100 L220 160 L300 90 L330 200 L200 250 L100 210 L60 200' fill='%232d5e4b' opacity='0.3'/%3E%3Ccircle cx='140' cy='140' r='28' fill='%23d9b382' opacity='0.5'/%3E%3Ccircle cx='260' cy='120' r='24' fill='%23b68b5c' opacity='0.5'/%3E%3C/svg%3E"
+             alt="Willowmere alcove illustration">
+      </div>
+    </section>
+
+    <!-- MANIFESTO : long-form editorial -->
+    <section class="manifesto">
+      <h2>Manifesto of the <br>Willowmere</h2>
+      <p><strong>We believe</strong> that gardening is a form of deep listening. The land speaks in cycles, in mycelial whispers, in the curl of a fern. Penthora Willowmere was founded to honor that dialogue — to gather the scattered wisdom of growers, ecologists, and poets into one quiet alcove.</p>
+      <p>Our roots are in the temperate woodlands of the northern hemisphere, but our reach extends to every climate and every gardener who tends with intention. We do not chase trends; we observe seasons. We do not simplify; we celebrate complexity.</p>
+      <blockquote>
+        “To garden is to enter into a conversation that began long before you arrived — and will continue long after you leave.”
+      </blockquote>
+      <p>This is a place for the curious, the patient, and the stewards of green things. Whether you tend a windowsill or a meadow, you are part of the Willowmere.</p>
+    </section>
+
+    <!-- ETHOS : three pillars -->
+    <div class="ethos-grid">
+      <div class="ethos-card">
+        <h3>🌱 Soil</h3>
+        <p>We place the living earth at the center of every practice. Healthy soil is the foundation of all abundance.</p>
+      </div>
+      <div class="ethos-card">
+        <h3>📚 Knowledge</h3>
+        <p>We curate and create deep, practical content — from microbial ecology to heirloom varieties — always with an editor’s eye.</p>
+      </div>
+      <div class="ethos-card">
+        <h3>🕊️ Stewardship</h3>
+        <p>We advocate for regenerative methods, biodiversity, and the quiet revolution of the no-dig garden.</p>
+      </div>
+    </div>
+
+    <!-- TIMELINE : milestones -->
+    <section class="timeline">
+      <h2>Chronicle of the Alcove</h2>
+      <ul>
+        <li><span class="year">2023</span> <span>Penthora Willowmere founded as a personal journal of woodland gardening.</span></li>
+        <li><span class="year">2024</span> <span>Expanded to include field notes, interviews, and a small seed exchange.</span></li>
+        <li><span class="year">2025</span> <span>Launched the "Soil & Soul" series — 20+ in-depth articles on regenerative practices.</span></li>
+        <li><span class="year">2026</span> <span>Became a trusted resource for gardeners in 40+ countries. The Alcove grows.</span></li>
+      </ul>
+      <div style="margin-top:2rem; background:#fcf8f0; padding:1.5rem 2rem; border-radius:60px 12px 60px 12px;">
+        <span style="font-weight:500;">📖 Our archive now holds 70+ original articles</span> — all written with the same care we give our beds.
+      </div>
+    </section>
+
+    <!-- additional about content : meet the editor (optional) -->
+    <div style="background:#f2ede4; padding:2.5rem 3rem; border-radius:80px 20px 80px 20px; margin-top:1rem;">
+      <div style="display:flex; flex-wrap:wrap; gap:2rem; align-items:center;">
+        <div style="flex:2;">
+          <h3 style="font-family:'EB Garamond',serif; font-size:2.2rem; font-weight:600;">Elara Thorne · <span style="font-weight:400; font-style:italic; color:#2d5e4b;">curator</span></h3>
+          <p style="font-size:1rem; max-width:80%;">Elara is a botanist, writer, and restless observer of the natural world. She tends the Willowmere from a small cottage in the hills, surrounded by oaks and unruly roses.</p>
+          <p style="font-size:0.9rem; color:#3d4f4c; margin-top:0.5rem;">✧ author of <em>“The Hidden Life of Garden Soil”</em> (2025)</p>
+        </div>
+        <div style="background:#d4c9b8; padding:0.5rem 2rem; border-radius:80px 12px; font-family:'EB Garamond',serif; font-size:1.4rem; color:#1e2b2a;">
+          🌿 since 2023
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- /about-grid -->
+</main>
+
+<!-- FOOTER : handcrafted, asymmetrical (identical to index) -->
+<footer class="footer-handcraft">
+  <div>
+    <div class="brand-foot">Penthora <br>Willowmere</div>
+    <div style="margin-top:0.5rem; font-size:0.9rem;">alcove · since 2023</div>
+    <div style="margin-top:0.5rem; color:#b9a28c;">🌱 authority in botanical wisdom</div>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Explore</strong><br>
+    <a href="#">Blog</a><br>
+    <a href="#">Categories</a><br>
+    <a href="#">Authors</a><br>
+    <a href="#">Archive</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Information</strong><br>
+    <a href="about.html">About</a><br>
+    <a href="#">Contact</a><br>
+    <a href="#">Editorial Policy</a><br>
+    <a href="#">FAQ</a>
+  </div>
+  <div>
+    <strong style="color:#eae2d7; font-weight:400;">Legal</strong><br>
+    <a href="privacy.html">Privacy Policy</a><br>
+    <a href="terms.html">Terms &amp; Conditions</a><br>
+    <a href="cookies.html">Cookie Policy</a><br>
+    <a href="disclaimer.html">Disclaimer</a>
+  </div>
+  <div class="foot-copy">
+    © 2026 Penthora Willowmere Alcove.  All rights reserved.  Sitemap · Resources
+  </div>
+</footer>
+
+<!-- all relevant pages linked: about, contact, terms, privacy, cookies, disclaimer, categories, etc. -->
+</body>
+</html>
